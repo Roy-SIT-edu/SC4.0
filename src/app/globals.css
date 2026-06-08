@@ -1,0 +1,479 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f6f7f9;
+  --foreground: #0f172a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Geist", "Geist Fallback", Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: rgba(16, 185, 129, 0.22);
+}
+
+.control-tower-bg {
+  background:
+    radial-gradient(circle at 50% -10%, rgba(125, 211, 252, 0.08), transparent 34%),
+    linear-gradient(180deg, #080808 0%, #111111 58%, #080808 100%);
+}
+
+.landing-shell {
+  background:
+    radial-gradient(circle at 50% -10%, rgba(125, 211, 252, 0.12), transparent 34%),
+    linear-gradient(180deg, #080808 0%, #111111 58%, #080808 100%);
+}
+
+.landing-hero {
+  background:
+    linear-gradient(180deg, rgba(8, 8, 8, 0.18), rgba(8, 8, 8, 0.96)),
+    linear-gradient(135deg, rgba(17, 17, 17, 0.92), rgba(8, 8, 8, 1));
+  scroll-margin-top: 6.5rem;
+}
+
+#preview,
+#capabilities,
+#journey {
+  scroll-margin-top: 6.5rem;
+}
+
+.landing-hero::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 180px;
+  content: "";
+  background: linear-gradient(180deg, transparent, #111111 78%);
+  pointer-events: none;
+}
+
+.landing-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(125, 211, 252, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 211, 252, 0.07) 1px, transparent 1px);
+  background-size: 64px 64px;
+  opacity: 0.72;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.86), transparent 86%);
+}
+
+.landing-data-flow {
+  position: absolute;
+  left: -8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.85), transparent);
+  opacity: 0.62;
+  animation: landing-flow 7s ease-in-out infinite;
+}
+
+.fade-up {
+  animation: fade-up 680ms ease-out both;
+}
+
+.landing-metric-pill {
+  animation: float-in 680ms ease-out both;
+}
+
+.landing-core-preview {
+  animation: preview-rise 840ms ease-out both;
+  transform-origin: center right;
+}
+
+.landing-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  box-shadow: 0 0 22px currentColor;
+}
+
+.landing-status-safe {
+  color: #86efac;
+  background: #86efac;
+}
+
+.landing-status-warning {
+  color: #fbbf24;
+  background: #fbbf24;
+}
+
+.landing-status-critical {
+  color: #f87171;
+  background: #f87171;
+}
+
+.landing-status-info {
+  color: #7dd3fc;
+  background: #7dd3fc;
+}
+
+.landing-route-line,
+.preview-flow {
+  position: absolute;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #7dd3fc, #38bdf8);
+  box-shadow: 0 0 24px rgba(125, 211, 252, 0.45);
+  animation: route-energy 2.8s ease-in-out infinite;
+}
+
+.landing-urgent-marker,
+.preview-shipment {
+  position: absolute;
+  z-index: 5;
+  border: 1px solid rgba(125, 211, 252, 0.72);
+  border-radius: 8px;
+  background: rgba(125, 211, 252, 0.16);
+  color: #f5f1e8;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 8px;
+  box-shadow: 0 0 0 1px rgba(125, 211, 252, 0.16), 0 18px 48px rgba(56, 189, 248, 0.22);
+}
+
+.landing-capability-card {
+  animation: fade-up 650ms ease-out both;
+}
+
+.transition-overlay {
+  animation: overlay-in 220ms ease-out both;
+}
+
+.transition-loading-bar {
+  animation: loading-sweep 820ms ease-in-out both;
+}
+
+.command-panel {
+  animation: command-panel-in 260ms ease-out both;
+}
+
+.command-rail,
+.command-header {
+  position: relative;
+}
+
+.risk-dashboard-hero {
+  position: relative;
+}
+
+.risk-dashboard-hero::after {
+  position: absolute;
+  inset: auto -20% -40% 20%;
+  height: 120px;
+  content: "";
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.12), transparent 68%);
+  pointer-events: none;
+}
+
+.risk-gauge {
+  position: relative;
+  background:
+    conic-gradient(var(--gauge-color) var(--gauge-degrees), rgba(148, 163, 184, 0.24) 0deg),
+    radial-gradient(circle at center, rgba(15, 23, 42, 0.85), #080d16 58%);
+  box-shadow: inset 0 0 0 8px rgba(15, 23, 42, 0.45), 0 0 24px rgba(56, 189, 248, 0.08);
+  transition: background 520ms ease, box-shadow 520ms ease;
+}
+
+.risk-gauge::after {
+  position: absolute;
+  inset: -8px;
+  content: "";
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.12);
+}
+
+.risk-bar-fill {
+  transition: width 520ms ease;
+}
+
+.warehouse-blueprint {
+  background:
+    linear-gradient(rgba(125, 211, 252, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 211, 252, 0.06) 1px, transparent 1px),
+    radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.12), transparent 34%),
+    #0f172a;
+  background-size: 36px 36px, 36px 36px, auto, auto;
+}
+
+.priority-route {
+  height: 2px;
+  background: linear-gradient(90deg, rgba(125, 211, 252, 0.1), #7dd3fc, #38bdf8);
+  border-radius: 999px;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.65);
+  animation: route-energy 2.4s ease-in-out infinite;
+  transform-origin: left center;
+}
+
+.priority-route::after {
+  position: absolute;
+  top: -4px;
+  right: -1px;
+  width: 10px;
+  height: 10px;
+  content: "";
+  border-top: 2px solid #7dd3fc;
+  border-right: 2px solid #7dd3fc;
+  transform: rotate(45deg);
+}
+
+.priority-route-vertical {
+  width: 2px;
+  height: auto;
+  background: linear-gradient(180deg, rgba(125, 211, 252, 0.12), #7dd3fc, #38bdf8);
+}
+
+.priority-route-vertical::after {
+  top: auto;
+  right: -4px;
+  bottom: -1px;
+  transform: rotate(135deg);
+}
+
+.urgent-shipment-card::before {
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  content: "";
+  border-radius: 10px;
+  border: 1px solid rgba(125, 211, 252, 0.55);
+  animation: urgent-pulse 1.8s ease-in-out infinite;
+}
+
+.flow-arrow {
+  height: 2px;
+  background: linear-gradient(90deg, rgba(15, 23, 42, 0.12), rgba(16, 185, 129, 0.8));
+  transform-origin: left center;
+}
+
+.flow-arrow::before {
+  position: absolute;
+  inset: -3px auto auto 0;
+  width: 8px;
+  height: 8px;
+  content: "";
+  border-radius: 999px;
+  background: #10b981;
+  animation: flow-pulse 2.4s ease-in-out infinite;
+}
+
+.flow-arrow::after {
+  position: absolute;
+  top: -4px;
+  right: -1px;
+  width: 10px;
+  height: 10px;
+  content: "";
+  border-top: 2px solid #10b981;
+  border-right: 2px solid #10b981;
+  transform: rotate(45deg);
+}
+
+.flow-arrow-vertical {
+  width: 2px;
+  height: auto;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.12), rgba(16, 185, 129, 0.8));
+}
+
+.flow-arrow-vertical::before {
+  inset: 0 auto auto -3px;
+}
+
+.flow-arrow-vertical::after {
+  top: auto;
+  right: -4px;
+  bottom: -1px;
+  transform: rotate(135deg);
+}
+
+.lane-scan {
+  animation: lane-scan 2.8s ease-in-out infinite;
+}
+
+.scenario-slider {
+  height: 6px;
+  appearance: none;
+  border-radius: 999px;
+  outline: none;
+  background: linear-gradient(90deg, #10b981, #38bdf8, #f59e0b);
+}
+
+.scenario-slider::-webkit-slider-thumb {
+  width: 18px;
+  height: 18px;
+  appearance: none;
+  cursor: pointer;
+  border: 3px solid white;
+  border-radius: 999px;
+  background: #0f172a;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+}
+
+.scenario-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  border: 3px solid white;
+  border-radius: 999px;
+  background: #0f172a;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+}
+
+@keyframes flow-pulse {
+  0% {
+    transform: translateX(0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateX(42px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 0.35;
+  }
+}
+
+@keyframes lane-scan {
+  0%,
+  100% {
+    box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.2), 0 0 0 rgba(16, 185, 129, 0);
+  }
+  50% {
+    box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.6), 0 14px 28px rgba(16, 185, 129, 0.18);
+  }
+}
+
+@keyframes landing-flow {
+  0% {
+    transform: translateX(-10%);
+    opacity: 0;
+  }
+  40%,
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(140%);
+    opacity: 0;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes float-in {
+  from {
+    transform: translateY(18px) scale(0.98);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes gentle-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes preview-rise {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes route-energy {
+  0%,
+  100% {
+    opacity: 0.55;
+    filter: saturate(1);
+  }
+  50% {
+    opacity: 1;
+    filter: saturate(1.45);
+  }
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes loading-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes command-panel-in {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes urgent-pulse {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.02);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

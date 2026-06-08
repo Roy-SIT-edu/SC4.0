@@ -1,0 +1,11 @@
+[
+  {
+    "key": "ctrl+alt+s",
+    "command": "workbench.action.tasks.runTask",
+    "args": "Start Dev Server"
+  },
+  {
+    "key": "ctrl+alt+t",
+    "command": "workbench.action.tasks.terminate"
+  }
+]
